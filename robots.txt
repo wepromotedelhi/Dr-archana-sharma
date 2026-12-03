@@ -2,6 +2,23 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
@@ -18,14 +35,33 @@ User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
 
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
 
-User-agent: Google-Extended
+User-agent: Claude-Web
+Allow: /
+Disallow: /api/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot
 Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
 
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
 Sitemap: https://drarchanasharma.in/sitemap.xml
+Sitemap: https://drarchanasharma.in/sitemap_index.xml

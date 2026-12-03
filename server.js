@@ -20,9 +20,14 @@ app.use((_req, res, next) => {
   next();
 });
 
-// Explicit text/plain content types matching _headers
+// Explicit text/plain and application/xml content types matching _headers
 app.get(['/llms.txt', '/llms-full.txt', '/robots.txt'], (_req, res, next) => {
   res.type('text/plain; charset=utf-8');
+  next();
+});
+
+app.get(['/sitemap.xml', '/sitemap_index.xml'], (_req, res, next) => {
+  res.type('application/xml; charset=utf-8');
   next();
 });
 
