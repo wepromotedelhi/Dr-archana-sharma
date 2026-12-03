@@ -59,6 +59,8 @@ const BLOCKED_PATHS = new Set([
   '/package.json',
   '/package-lock.json',
   '/metadata.json',
+  '/wrangler.jsonc',
+  '/.assetsignore',
   '/_headers',
   '/dr-archana-sharma-cloudflare-pages.zip',
 ]);

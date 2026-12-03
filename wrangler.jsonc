@@ -1,0 +1,9 @@
+{
+  "name": "dr-archana-sharma",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
