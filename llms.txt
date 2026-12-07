@@ -38,7 +38,7 @@ Naraina Vihar, Naraina Village, Inderpuri, Mayapuri, Kirti Nagar, Patel Nagar, R
 - [Children's Dentistry](https://drarchanasharma.in/dental-treatments/childrens-dentistry/): Calm paediatric dental checkups, cavity prevention, and habit guidance.
 - [Gum Treatment](https://drarchanasharma.in/dental-treatments/gum-treatment/): Periodontal assessments and deep cleaning for bleeding or inflamed gums.
 
-## Key Clinic Pages & Oral Health Blog
+## Key Clinic Pages
 - [About Dr. Archana Sharma](https://drarchanasharma.in/about/)
 - [Dental Treatments Directory](https://drarchanasharma.in/dental-treatments/)
 - [Clinic Facilities & Equipment](https://drarchanasharma.in/facilities/)
@@ -49,3 +49,20 @@ Naraina Vihar, Naraina Village, Inderpuri, Mayapuri, Kirti Nagar, Patel Nagar, R
 - [Contact & Directions](https://drarchanasharma.in/contact/)
 - [Full AI Context Reference](https://drarchanasharma.in/llms-full.txt)
 - [XML Sitemap](https://drarchanasharma.in/sitemap.xml)
+
+## Oral Health Blog Guides (15 Articles)
+- [Dentist in Naraina Vihar, New Delhi – Dr. Archana Sharma Dental Centre](https://drarchanasharma.in/blog/dentist-in-naraina-vihar/)
+- [Dr. Archana Dentist (B.D.S.) – Naraina Dental Centre, New Delhi](https://drarchanasharma.in/blog/dr-archana-dentist/)
+- [Dentist in Naraina, New Delhi – Two Clinic Branches (110028)](https://drarchanasharma.in/blog/dentist-in-naraina/)
+- [How to Choose a Trusted Dentist in Naraina Vihar, New Delhi](https://drarchanasharma.in/blog/best-dentist-in-naraina-vihar-what-to-look-for/)
+- [Dental Implants Guide: Evaluation, Steps & Care in New Delhi](https://drarchanasharma.in/blog/dental-implants-guide-cost-steps-and-care-delhi/)
+- [Wisdom Tooth Pain: Causes, Relief & When to See a Dentist](https://drarchanasharma.in/blog/wisdom-tooth-pain-causes-and-when-to-visit-dentist/)
+- [Braces vs. Clear Aligners: Choosing the Right Alignment Option](https://drarchanasharma.in/blog/braces-vs-clear-aligners-choosing-the-right-option/)
+- [Bleeding Gums: Early Signs & Care for Healthy Gums](https://drarchanasharma.in/blog/bleeding-gums-early-signs-and-how-to-treat-gum-disease/)
+- [Tooth Sensitivity to Hot & Cold: Common Causes & Care Tips](https://drarchanasharma.in/blog/tooth-sensitivity-to-hot-and-cold-what-it-means/)
+- [Importance of Regular Dental Checkups](https://drarchanasharma.in/blog/importance-of-regular-dental-checkups/)
+- [How to Maintain Good Oral Hygiene](https://drarchanasharma.in/blog/how-to-maintain-good-oral-hygiene/)
+- [Common Causes of Tooth Pain](https://drarchanasharma.in/blog/common-causes-of-tooth-pain/)
+- [What to Know Before a Root Canal Treatment](https://drarchanasharma.in/blog/what-to-know-before-a-root-canal-treatment/)
+- [Daily Dental Care Tips for Children](https://drarchanasharma.in/blog/daily-dental-care-tips-for-children/)
+- [Why Professional Dental Cleaning Matters](https://drarchanasharma.in/blog/why-professional-dental-cleaning-matters/)
