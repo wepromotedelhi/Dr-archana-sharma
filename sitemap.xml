@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://drarchanasharma.in/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/about/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -24,73 +24,73 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/dental-treatments/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/dental-treatments/general-dentistry/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/dental-treatments/root-canal-treatment/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/dental-treatments/dental-implants/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/dental-treatments/teeth-whitening/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/dental-treatments/dental-cleaning/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/dental-treatments/braces/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/dental-treatments/dental-crowns-bridges/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/dental-treatments/tooth-extraction/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/dental-treatments/childrens-dentistry/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/dental-treatments/gum-treatment/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/facilities/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -99,25 +99,79 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/gallery/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/reviews/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://drarchanasharma.in/blog/tooth-filling-and-cavity-treatment-naraina-vihar/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://drarchanasharma.in/src/assets/clinic/branch1_naraina_vihar_consultation_cabin.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://drarchanasharma.in/blog/dentist-in-west-delhi-punjabi-bagh-patel-nagar-kirti-nagar/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://drarchanasharma.in/src/assets/clinic/branch1_naraina_vihar_glass_entrance_reception.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://drarchanasharma.in/blog/dental-care-for-senior-citizens-naraina-delhi/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://drarchanasharma.in/src/assets/clinic/branch1_naraina_vihar_waiting_lounge_sofa.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://drarchanasharma.in/blog/bad-breath-halitosis-causes-gum-treatment-naraina/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://drarchanasharma.in/src/assets/clinic/branch2_wz435a_operatory_suction_unit.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://drarchanasharma.in/blog/clear-aligners-and-orthodontist-west-delhi-naraina-vihar/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://drarchanasharma.in/src/assets/clinic/branch2_wz435a_dental_chair_operatory.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://drarchanasharma.in/blog/saturday-dental-clinic-naraina-evening-dentist-110028/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>https://drarchanasharma.in/src/assets/clinic/branch2_wz435a_consultation_desk.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://drarchanasharma.in/blog/lady-dentist-in-naraina-vihar-west-delhi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -126,7 +180,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/teeth-whitening-naraina-vihar-safe-options-care/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -135,7 +189,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/dental-crown-and-bridge-naraina-types-care-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -144,7 +198,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/dentist-near-inderpuri-mayapuri-delhi-cantt-raja-garden/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -153,7 +207,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/emergency-dental-care-tooth-pain-swelling-naraina/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -162,7 +216,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/daant-ka-doctor-naraina-vihar-hindi-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -171,7 +225,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/root-canal-treatment-pain-cost-steps-recovery-delhi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -180,7 +234,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/dental-implant-vs-bridge-which-is-better/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -189,7 +243,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/how-often-should-you-get-teeth-scaling-and-cleaning/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -198,7 +252,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/toothache-at-night-what-to-do-before-seeing-dentist/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -207,7 +261,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/when-should-your-child-first-visit-a-dentist/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -216,7 +270,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/dentist-in-naraina-vihar-complete-dental-care-guide/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -225,7 +279,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/importance-of-regular-dental-checkups/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -234,7 +288,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/how-to-maintain-good-oral-hygiene/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -243,7 +297,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/common-causes-of-tooth-pain/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -252,7 +306,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/what-to-know-before-a-root-canal-treatment/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -261,7 +315,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/daily-dental-care-tips-for-children/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -270,7 +324,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/why-professional-dental-cleaning-matters/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -279,7 +333,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/best-dentist-in-naraina-vihar-what-to-look-for/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -288,7 +342,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/dental-implants-guide-cost-steps-and-care-delhi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -297,7 +351,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/wisdom-tooth-pain-causes-and-when-to-visit-dentist/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -306,7 +360,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/braces-vs-clear-aligners-choosing-the-right-option/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -315,7 +369,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/bleeding-gums-early-signs-and-how-to-treat-gum-disease/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -324,7 +378,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/tooth-sensitivity-to-hot-and-cold-what-it-means/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -333,7 +387,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/dentist-in-naraina-vihar/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -342,7 +396,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/dr-archana-dentist/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -351,7 +405,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/dentist-in-naraina/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -360,7 +414,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/dental-clinic-in-naraina-vihar-timings-directions/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -369,7 +423,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/dr-archana-sharma-patient-reviews-experience/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -378,7 +432,7 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/blog/family-dental-care-naraina-new-delhi/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -387,25 +441,25 @@
   </url>
   <url>
     <loc>https://drarchanasharma.in/contact/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/appointment/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/privacy-policy/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>
   <url>
     <loc>https://drarchanasharma.in/terms-and-conditions/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>
