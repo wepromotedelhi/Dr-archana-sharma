@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Clinic Lead Backend | Dr. Archana Sharma – Naraina Dental Centre</title>
+    <meta name="description" content="Private lead management backend for Dr. Archana Sharma – Naraina Dental Centre." />
+    <style>
+      :root {
+        --navy: #123B63;
+        --navy-deep: #0D2C4A;
+        --blue: #2477B8;
+        --teal: #0F766E;
+        --teal-bright: #21A6A1;
+        --canvas: #F4F8FC;
+        --surface: #FFFFFF;
+        --surface-soft: #F8FBFF;
+        --border: #DCE6F2;
+        --ink: #1F2D3D;
+        --muted: #5C6B7F;
+        --danger: #B42318;
+        --danger-bg: #FEF3F2;
+        --danger-border: #FECDCA;
+        --warn: #B54708;
+        --warn-bg: #FFFAEB;
+        --warn-border: #FEDF89;
+        --ok: #067647;
+        --ok-bg: #ECFDF3;
+        --ok-border: #ABEFC6;
+        --radius: 14px;
+        --radius-sm: 10px;
+        --shadow: 0 12px 32px rgba(18, 59, 99, 0.08);
+        --shadow-sm: 0 2px 10px rgba(18, 59, 99, 0.05);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--canvas);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Auth & State Screens */
+      .center-screen {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: radial-gradient(circle at top right, #E2EEF9 0%, var(--canvas) 55%);
+      }
+
+      .auth-card {
+        width: 100%;
+        max-width: 440px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 36px 32px;
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .brand-mark {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 18px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: 0.04em;
+        box-shadow: 0 8px 20px rgba(18, 59, 99, 0.22);
+      }
+
+      .auth-card h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        line-height: 1.25;
+        color: var(--navy);
+        font-weight: 800;
+      }
+
+      .auth-subtitle {
+        margin: 0 0 24px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .auth-note {
+        margin: 18px 0 0;
+        padding: 12px 14px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--muted);
+        text-align: left;
+      }
+
+      .auth-note strong {
+        color: var(--navy);
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 18px;
+        color: var(--blue);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .back-link:hover {
+        text-decoration: underline;
+      }
+
+      .password-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .password-wrap .input {
+        width: 100%;
+        padding: 12px 68px 12px 14px;
+        font-size: 14.5px;
+      }
+
+      .pwd-toggle {
+        position: absolute;
+        right: 8px;
+        background: transparent;
+        border: none;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 6px 8px;
+        border-radius: 6px;
+        font-family: inherit;
+      }
+
+      .pwd-toggle:hover {
+        background: var(--surface-soft);
+      }
+
+      .divider-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 18px 0 14px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .divider-row::before,
+      .divider-row::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      .text-link-btn {
+        background: transparent;
+        border: none;
+        color: var(--blue);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+        font-family: inherit;
+      }
+
+      .text-link-btn:hover {
+        text-decoration: underline;
+      }
+
+      .inline-info {
+        color: #175CD3;
+        background: #EFF8FF;
+        border: 1px solid #B2DDFF;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        text-align: left;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.2;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+        text-decoration: none;
+        white-space: nowrap;
+        font-family: inherit;
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background: var(--navy);
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px rgba(18, 59, 99, 0.18);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--navy-deep);
+      }
+
+      .btn-google {
+        width: 100%;
+        padding: 13px 18px;
+        font-size: 14.5px;
+        background: var(--navy);
+        color: #FFFFFF;
+        border-radius: 12px;
+      }
+
+      .btn-google:hover:not(:disabled) {
+        background: var(--navy-deep);
+      }
+
+      .btn-whatsapp {
+        background: var(--teal);
+        color: #FFFFFF;
+      }
+
+      .btn-whatsapp:hover:not(:disabled) {
+        background: #0B5C56;
+      }
+
+      .btn-outline {
+        background: var(--surface);
+        color: var(--navy);
+        border-color: var(--border);
+      }
+
+      .btn-outline:hover:not(:disabled) {
+        background: var(--surface-soft);
+        border-color: #B7CCE4;
+      }
+
+      .btn-danger {
+        background: var(--danger);
+        color: #FFFFFF;
+      }
+
+      .btn-danger:hover:not(:disabled) {
+        background: #912018;
+      }
+
+      .btn-danger-outline {
+        background: var(--danger-bg);
+        color: var(--danger);
+        border-color: var(--danger-border);
+      }
+
+      .btn-danger-outline:hover:not(:disabled) {
+        background: #FEE4E2;
+      }
+
+      .btn-sm {
+        padding: 7px 12px;
+        font-size: 12.5px;
+        border-radius: 8px;
+      }
+
+      .spinner {
+        width: 34px;
+        height: 34px;
+        margin: 0 auto 14px;
+        border: 3px solid var(--border);
+        border-top-color: var(--navy);
+        border-radius: 50%;
+        animation: spin 0.75s linear infinite;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      /* App Shell */
+      .topbar {
+        background: var(--navy);
+        color: #FFFFFF;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        position: sticky;
+        top: 0;
+        z-index: 30;
+      }
+
+      .topbar-inner {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .topbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .topbar-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.14);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 14px;
+        letter-spacing: 0.04em;
+      }
+
+      .topbar-title {
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .topbar-sub {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.78);
+        margin-top: 2px;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .user-chip {
+        padding: 6px 12px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        font-size: 12.5px;
+        color: #FFFFFF;
+        max-width: 240px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .btn-topbar {
+        background: rgba(255, 255, 255, 0.14);
+        color: #FFFFFF;
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+
+      .btn-topbar:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.24);
+      }
+
+      .container {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 24px 20px 48px;
+      }
+
+      /* Banner Toast */
+      .banner {
+        margin-bottom: 18px;
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        font-size: 13.5px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .banner-ok {
+        background: var(--ok-bg);
+        border-color: var(--ok-border);
+        color: var(--ok);
+      }
+
+      .banner-error {
+        background: var(--danger-bg);
+        border-color: var(--danger-border);
+        color: var(--danger);
+      }
+
+      .banner-info {
+        background: #EFF8FF;
+        border-color: #B2DDFF;
+        color: #175CD3;
+      }
+
+      /* Action Bar */
+      .header-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+
+      .header-row h2 {
+        margin: 0;
+        font-size: 22px;
+        color: var(--navy);
+        font-weight: 800;
+      }
+
+      .header-row p {
+        margin: 4px 0 0;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      /* KPI Cards */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+
+      .kpi-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .kpi-label {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .kpi-value {
+        margin-top: 8px;
+        font-size: 30px;
+        font-weight: 800;
+        color: var(--navy);
+        line-height: 1.1;
+      }
+
+      .kpi-hint {
+        margin-top: 6px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .kpi-card.accent-new {
+        border-top: 3px solid var(--blue);
+      }
+
+      .kpi-card.accent-form {
+        border-top: 3px solid var(--navy);
+      }
+
+      .kpi-card.accent-wa {
+        border-top: 3px solid var(--teal);
+      }
+
+      /* Filter Panel */
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+      }
+
+      .toolbar {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .tabs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        border: 1px solid var(--border);
+        background: var(--surface-soft);
+        color: var(--ink);
+        padding: 7px 13px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.15s ease;
+      }
+
+      .tab-btn:hover {
+        border-color: #9FBCE0;
+        color: var(--navy);
+      }
+
+      .tab-btn.active {
+        background: var(--navy);
+        color: #FFFFFF;
+        border-color: var(--navy);
+      }
+
+      .filters-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .input, .select, .textarea {
+        font-family: inherit;
+        font-size: 13.5px;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 9px 12px;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .input:focus, .select:focus, .textarea:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(36, 119, 184, 0.14);
+      }
+
+      .search-input {
+        flex: 1 1 280px;
+        min-width: 220px;
+      }
+
+      .meta-count {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-left: auto;
+      }
+
+      /* Leads Table */
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 920px;
+      }
+
+      thead th {
+        text-align: left;
+        padding: 12px 16px;
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        background: var(--surface-soft);
+        border-bottom: 1px solid var(--border);
+      }
+
+      tbody td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #EDF2F7;
+        vertical-align: top;
+        font-size: 13.5px;
+        line-height: 1.45;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background: #FAFCFF;
+      }
+
+      .lead-title {
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .lead-sub {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 2px;
+        word-break: break-word;
+      }
+
+      .lead-query {
+        max-width: 340px;
+        color: var(--ink);
+        word-break: break-word;
+        white-space: pre-wrap;
+      }
+
+      .lead-query-clamped {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+
+      .badge-appointment { background: #E0EEFF; color: #124982; }
+      .badge-contact { background: #EEF2F6; color: #344054; }
+      .badge-whatsapp_click { background: #E6F8F6; color: #0F766E; }
+      .badge-phone_click { background: #FFF4E5; color: #9A4A06; }
+      .badge-manual { background: #F3EFFE; color: #5925DC; }
+
+      .status-select {
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--navy);
+        cursor: pointer;
+      }
+
+      .status-select.status-new { background: #EFF8FF; border-color: #B2DDFF; color: #175CD3; }
+      .status-select.status-contacted { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+      .status-select.status-booked { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+      .status-select.status-closed { background: #F2F4F7; border-color: #D0D5DD; color: #475467; }
+
+      .row-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .empty-state {
+        padding: 56px 24px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      .empty-state h3 {
+        margin: 0 0 6px;
+        color: var(--navy);
+        font-size: 17px;
+      }
+
+      .empty-state p {
+        margin: 0;
+        font-size: 13.5px;
+      }
+
+      /* Modals */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(13, 44, 74, 0.48);
+        backdrop-filter: blur(2px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 60;
+      }
+
+      .modal {
+        width: 100%;
+        max-width: 620px;
+        max-height: 90vh;
+        overflow-y: auto;
+        background: var(--surface);
+        border-radius: 18px;
+        box-shadow: 0 24px 60px rgba(13, 44, 74, 0.25);
+        border: 1px solid var(--border);
+      }
+
+      .modal-head {
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .modal-head h3 {
+        margin: 0;
+        font-size: 18px;
+        color: var(--navy);
+      }
+
+      .modal-body {
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .modal-foot {
+        padding: 14px 22px;
+        border-top: 1px solid var(--border);
+        background: var(--surface-soft);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .detail-item {
+        background: var(--surface-soft);
+        border: 1px solid #E6EEF7;
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+
+      .detail-item.full {
+        grid-column: 1 / -1;
+      }
+
+      .detail-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        margin-bottom: 3px;
+      }
+
+      .detail-val {
+        font-size: 13.5px;
+        color: var(--ink);
+        word-break: break-word;
+        white-space: pre-wrap;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .field label {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--navy);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .form-grid .full {
+        grid-column: 1 / -1;
+      }
+
+      .textarea {
+        min-height: 92px;
+        resize: vertical;
+      }
+
+      .admin-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .admin-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-size: 13px;
+      }
+
+      .inline-error {
+        color: var(--danger);
+        background: var(--danger-bg);
+        border: 1px solid var(--danger-border);
+        padding: 9px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+
+      @media (max-width: 960px) {
+        .kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .kpi-grid, .detail-grid, .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .auth-card {
+          padding: 28px 22px;
+        }
+        .container {
+          padding: 16px 14px 36px;
+        }
+        .meta-count {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div id="view-loading" class="center-screen">
+      <div class="auth-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <h1 style="font-size:20px;">Connecting to Clinic Backend</h1>
+        <p class="auth-subtitle" style="margin-bottom:0;">Verifying your admin session...</p>
+      </div>
+    </div>
+
+    <!-- Sign-In Screen -->
+    <div id="view-login" class="center-screen hidden">
+      <div class="auth-card">
+        <div class="brand-mark" aria-hidden="true">ND</div>
+        <h1>Admin Login</h1>
+        <p class="auth-subtitle">
+          Dr. Archana Sharma – Naraina Dental Centre<br />
+          Password dalein aur leads, WhatsApp clicks aur enquiries dekhein.
+        </p>
+
+        <form id="password-login-form" style="text-align:left;display:flex;flex-direction:column;gap:12px;">
+          <div class="field">
+            <label for="login-password">Admin Password</label>
+            <div class="password-wrap">
+              <input
+                id="login-password"
+                type="password"
+                class="input"
+                autocomplete="current-password"
+                placeholder="Enter admin password"
+                required
+              />
+              <button id="btn-toggle-login-pwd" type="button" class="pwd-toggle">Show</button>
+            </div>
+          </div>
+          <div id="login-error" class="inline-error hidden"></div>
+          <div id="login-info" class="inline-info hidden"></div>
+          <button id="btn-password-signin" type="submit" class="btn btn-google">
+            Login to Admin Panel
+          </button>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);">
+            <span>Account: wepromote.in@gmail.com</span>
+            <button id="btn-forgot-pwd" type="button" class="text-link-btn">Reset Password</button>
+          </div>
+        </form>
+
+        <div class="divider-row">or first-time setup</div>
+
+        <button id="btn-google-signin" type="button" class="btn btn-outline" style="width:100%;">
+          Continue with Google (wepromote.in@gmail.com)
+        </button>
+
+        <div class="auth-note">
+          <strong>URL:</strong> <span id="admin-url-hint">drarchanasharma.in/admin</span><br />
+          Pehli baar password set karne ke liye Google se login karke top bar mein <strong>Set Password</strong> dabayein.
+        </div>
+        <a href="/" class="back-link">&larr; Back to Dr. Archana Sharma Website</a>
+      </div>
+    </div>
+
+    <!-- Access Denied Screen -->
+    <div id="view-denied" class="center-screen hidden">
+      <div class="auth-card">
+        <div class="brand-mark" style="background:linear-gradient(135deg,#B42318,#D92D20);" aria-hidden="true">!</div>
+        <h1>Access Denied</h1>
+        <p class="auth-subtitle" id="denied-message">
+          Your Google account is not authorized to view clinic patient leads.
+        </p>
+        <div class="auth-note" style="margin-top:0;margin-bottom:20px;">
+          Signed in as: <strong id="denied-email">-</strong><br />
+          Email verified: <strong id="denied-verified">-</strong><br />
+          Your UID (share with owner if you need access): <strong id="denied-uid" style="word-break:break-all;">-</strong>
+        </div>
+        <div id="denied-verify-feedback" class="inline-info hidden" style="margin-bottom:12px;"></div>
+        <button id="btn-send-verify" type="button" class="btn btn-outline hidden" style="width:100%;margin-bottom:10px;">
+          Send Email Verification Link
+        </button>
+        <button id="btn-denied-signout" type="button" class="btn btn-primary" style="width:100%;">
+          Sign Out &amp; Switch Account
+        </button>
+        <a href="/" class="back-link">&larr; Back to Website</a>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="view-app" class="hidden">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-brand">
+            <div class="topbar-logo" aria-hidden="true">ND</div>
+            <div>
+              <div class="topbar-title">Naraina Dental Centre — Lead Backend</div>
+              <div class="topbar-sub">Dr. Archana Sharma &bull; Enquiries, WhatsApp &amp; Call Tracker</div>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <span id="user-email-chip" class="user-chip"></span>
+            <button id="btn-set-password" type="button" class="btn btn-sm btn-topbar hidden">Set Password</button>
+            <button id="btn-manage-admins" type="button" class="btn btn-sm btn-topbar hidden">Manage Admins</button>
+            <a href="/" class="btn btn-sm btn-topbar">View Website</a>
+            <button id="btn-signout" type="button" class="btn btn-sm btn-topbar">Sign Out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <div id="status-banner" class="banner hidden" role="status">
+          <span id="status-banner-text"></span>
+          <button id="status-banner-close" type="button" class="btn btn-sm btn-outline">Dismiss</button>
+        </div>
+
+        <div class="header-row">
+          <div>
+            <h2>Patient Leads &amp; Enquiries</h2>
+            <p id="last-refreshed">Loading latest leads from Firestore...</p>
+          </div>
+          <div class="header-actions">
+            <button id="btn-refresh" type="button" class="btn btn-outline">Refresh</button>
+            <button id="btn-export-csv" type="button" class="btn btn-outline">Export CSV</button>
+            <button id="btn-add-lead" type="button" class="btn btn-primary">+ Add Walk-In / Call Lead</button>
+          </div>
+        </div>
+
+        <section class="kpi-grid" aria-label="Lead summary metrics">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Leads</div>
+            <div id="kpi-total" class="kpi-value tabular">0</div>
+            <div class="kpi-hint">Loaded recent enquiries (max 200)</div>
+          </div>
+          <div class="kpi-card accent-new">
+            <div class="kpi-label">New / Pending</div>
+            <div id="kpi-new" class="kpi-value tabular">0</div>
+            <div class="kpi-hint">Needs first follow-up call</div>
+          </div>
+          <div class="kpi-card accent-form">
+            <div class="kpi-label">Contact &amp; Appointments</div>
+            <div id="kpi-forms" class="kpi-value tabular">0</div>
+            <div class="kpi-hint">Submitted via website forms</div>
+          </div>
+          <div class="kpi-card accent-wa">
+            <div class="kpi-label">WhatsApp &amp; Calls</div>
+            <div id="kpi-clicks" class="kpi-value tabular">0</div>
+            <div class="kpi-hint">Direct WhatsApp &amp; Call button clicks</div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Leads table">
+          <div class="toolbar">
+            <div id="channel-tabs" class="tabs" role="tablist" aria-label="Filter by lead channel">
+              <button type="button" class="tab-btn active" data-type="all">All Channels</button>
+              <button type="button" class="tab-btn" data-type="appointment">Appointments</button>
+              <button type="button" class="tab-btn" data-type="contact">Contact Form</button>
+              <button type="button" class="tab-btn" data-type="whatsapp_click">WhatsApp Clicks</button>
+              <button type="button" class="tab-btn" data-type="phone_click">Phone Clicks</button>
+              <button type="button" class="tab-btn" data-type="manual">Manual Entries</button>
+            </div>
+            <div class="filters-row">
+              <input
+                id="search-input"
+                type="search"
+                class="input search-input"
+                placeholder="Search by name, phone, treatment, query, page, or notes..."
+                aria-label="Search leads"
+              />
+              <select id="status-filter" class="select" aria-label="Filter by follow-up status">
+                <option value="all">All Statuses</option>
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="booked">Booked</option>
+                <option value="closed">Closed</option>
+              </select>
+              <span id="visible-count" class="meta-count tabular">Showing 0 leads</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Channel</th>
+                  <th>Patient / Contact</th>
+                  <th>Query &amp; Page Source</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="empty-state" class="empty-state hidden">
+            <h3>No leads match your filter</h3>
+            <p>New appointment requests, contact form enquiries, WhatsApp clicks, and phone clicks will appear here automatically.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Lead Detail / Notes Modal -->
+    <div id="modal-detail" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="detail-title">Lead Details</h3>
+          <button id="detail-close-x" type="button" class="btn btn-sm btn-outline">Close</button>
+        </div>
+        <div class="modal-body">
+          <div id="detail-grid" class="detail-grid"></div>
+          <div class="field">
+            <label for="detail-status">Follow-Up Status</label>
+            <select id="detail-status" class="select">
+              <option value="new">New</option>
+              <option value="contacted">Contacted</option>
+              <option value="booked">Booked</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="detail-notes">Internal Clinic Notes (private)</label>
+            <textarea id="detail-notes" class="textarea" maxlength="2000" placeholder="Add call outcome, appointment confirmation, follow-up reminder..."></textarea>
+          </div>
+          <div id="detail-error" class="inline-error hidden"></div>
+        </div>
+        <div class="modal-foot">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <a id="detail-call-link" href="#" class="btn btn-sm btn-outline hidden">Call</a>
+            <a id="detail-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-whatsapp hidden">WhatsApp Reply</a>
+            <button id="detail-delete-btn" type="button" class="btn btn-sm btn-danger-outline">Delete</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="detail-cancel-btn" type="button" class="btn btn-outline">Cancel</button>
+            <button id="detail-save-btn" type="button" class="btn btn-primary">Save Notes &amp; Status</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Manual Lead Modal -->
+    <div id="modal-manual" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="manual-title">
+      <form id="manual-lead-form" class="modal">
+        <div class="modal-head">
+          <h3 id="manual-title">Add Manual / Walk-In / Call Lead</h3>
+          <button id="manual-close-x" type="button" class="btn btn-sm btn-outline">Close</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="manual-name">Patient Name *</label>
+              <input id="manual-name" type="text" class="input" maxlength="120" required placeholder="e.g. Rajesh Kumar" />
+            </div>
+            <div class="field">
+              <label for="manual-phone">Phone Number *</label>
+              <input id="manual-phone" type="tel" class="input" maxlength="30" required placeholder="e.g. +91 9811XXXXXX" />
+            </div>
+            <div class="field">
+              <label for="manual-email">Email (optional)</label>
+              <input id="manual-email" type="email" class="input" maxlength="160" placeholder="patient@example.com" />
+            </div>
+            <div class="field">
+              <label for="manual-branch">Branch</label>
+              <select id="manual-branch" class="select">
+                <option value="Naraina Vihar (A-17 B2, Shindi Colony)">Naraina Vihar (A-17 B2, Shindi Colony)</option>
+                <option value="Naraina (WZ-435 A)">Naraina (WZ-435 A)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="manual-treatment">Treatment / Enquiry Topic</label>
+              <input id="manual-treatment" type="text" class="input" maxlength="160" placeholder="e.g. Root Canal, Implants, Cleaning" />
+            </div>
+            <div class="field">
+              <label for="manual-status">Initial Status</label>
+              <select id="manual-status" class="select">
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="booked">Booked</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="manual-date">Preferred Date (optional)</label>
+              <input id="manual-date" type="date" class="input" />
+            </div>
+            <div class="field">
+              <label for="manual-time">Preferred Time (optional)</label>
+              <input id="manual-time" type="text" class="input" maxlength="80" placeholder="e.g. Morning 10:30 AM" />
+            </div>
+            <div class="field full">
+              <label for="manual-message">Patient Query / Reason for Visit</label>
+              <textarea id="manual-message" class="textarea" maxlength="2000" placeholder="Write patient concern or call details..."></textarea>
+            </div>
+            <div class="field full">
+              <label for="manual-notes">Internal Follow-Up Notes (optional)</label>
+              <input id="manual-notes" type="text" class="input" maxlength="2000" placeholder="e.g. Direct phone enquiry, callback tomorrow 11 AM" />
+            </div>
+          </div>
+          <div id="manual-error" class="inline-error hidden"></div>
+        </div>
+        <div class="modal-foot">
+          <button id="manual-cancel-btn" type="button" class="btn btn-outline">Cancel</button>
+          <button id="manual-submit-btn" type="submit" class="btn btn-primary">Save Lead</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Manage Admins Modal (Primary Owner Only) -->
+    <div id="modal-admins" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admins-title">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="admins-title">Manage Authorized Clinic Admins</h3>
+          <button id="admins-close-x" type="button" class="btn btn-sm btn-outline">Close</button>
+        </div>
+        <div class="modal-body">
+          <div class="auth-note" style="margin-top:0;">
+            Primary owner: <strong>wepromote.in@gmail.com</strong> (always authorized). Add a staff member's Firebase UID &amp; verified email to grant them access to this dashboard.
+          </div>
+          <form id="admin-add-form" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="form-grid">
+              <div class="field">
+                <label for="admin-uid-input">Staff Firebase UID *</label>
+                <input id="admin-uid-input" type="text" class="input" maxlength="128" required placeholder="From their Access Denied screen" />
+              </div>
+              <div class="field">
+                <label for="admin-email-input">Staff Google Email *</label>
+                <input id="admin-email-input" type="email" class="input" maxlength="160" required placeholder="staff@gmail.com" />
+              </div>
+            </div>
+            <div>
+              <button id="admin-add-btn" type="submit" class="btn btn-primary btn-sm">Grant Admin Access</button>
+            </div>
+          </form>
+          <div id="admins-error" class="inline-error hidden"></div>
+          <div class="detail-label" style="margin-top:4px;">Current Added Admins</div>
+          <div id="admins-list" class="admin-list"></div>
+        </div>
+        <div class="modal-foot" style="justify-content:flex-end;">
+          <button id="admins-done-btn" type="button" class="btn btn-outline">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Set / Change Admin Password Modal -->
+    <div id="modal-password" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pwd-modal-title">
+      <form id="set-password-form" class="modal">
+        <div class="modal-head">
+          <h3 id="pwd-modal-title">Set / Change Admin Password</h3>
+          <button id="pwd-close-x" type="button" class="btn btn-sm btn-outline">Close</button>
+        </div>
+        <div class="modal-body">
+          <div class="auth-note" style="margin-top:0;">
+            Apna password set karne ke baad aap seedha <strong>/admin</strong> par <strong>sirf password</strong> daal kar login kar sakte hain.
+          </div>
+          <div class="field">
+            <label for="new-password-input">New Password (minimum 8 characters) *</label>
+            <div class="password-wrap">
+              <input id="new-password-input" type="password" class="input" minlength="8" autocomplete="new-password" required placeholder="Strong password dalein" />
+              <button id="btn-toggle-new-pwd" type="button" class="pwd-toggle">Show</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="confirm-password-input">Confirm Password *</label>
+            <input id="confirm-password-input" type="password" class="input" minlength="8" autocomplete="new-password" required placeholder="Dobara password dalein" />
+          </div>
+          <div id="pwd-error" class="inline-error hidden"></div>
+          <div id="pwd-info" class="inline-info hidden"></div>
+        </div>
+        <div class="modal-foot">
+          <button id="pwd-cancel-btn" type="button" class="btn btn-outline">Cancel</button>
+          <button id="pwd-save-btn" type="submit" class="btn btn-primary">Save Password</button>
+        </div>
+      </form>
+    </div>
+
+    <script type="module" src="/assets/admin-app.js?v=pwd2"></script>
+  </body>
+</html>

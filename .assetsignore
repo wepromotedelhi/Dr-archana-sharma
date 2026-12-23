@@ -8,3 +8,9 @@ wrangler.jsonc
 *.zip
 .git/
 .DS_Store
+firestore.rules
+firebase-blueprint.json
+security_spec.md
+firestore.rules.test.ts
+eslint.config.js
+bun.lock

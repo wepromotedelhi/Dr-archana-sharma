@@ -58,7 +58,7 @@ app.post('/api/contact', (_req, res) => {
   });
 });
 
-// Block direct access to server/config/archive files
+// Block direct access to server/config/archive/internal rule files
 const BLOCKED_PATHS = new Set([
   '/server.js',
   '/package.json',
@@ -68,14 +68,37 @@ const BLOCKED_PATHS = new Set([
   '/.assetsignore',
   '/_headers',
   '/dr-archana-sharma-cloudflare-pages.zip',
+  '/firebase-blueprint.json',
+  '/firestore.rules',
+  '/security_spec.md',
+  '/firestore.rules.test.ts',
+  '/eslint.config.js',
+  '/bun.lock',
 ]);
+
+// Serve /admin directly right after the website URL (no redirect)
+app.get(['/admin', '/admin/'], (_req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Cache-Control', 'no-store');
+  res.sendFile(path.join(__dirname, 'admin', 'index.html'));
+});
 
 app.use((req, res, next) => {
   if (BLOCKED_PATHS.has(req.path)) {
     return res.status(404).sendFile(path.join(__dirname, '404.html'));
   }
+  if (req.path.startsWith('/admin/')) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.setHeader('Cache-Control', 'no-store');
+  }
   next();
 });
+
+const REVALIDATE_ASSETS = new Set([
+  'firebase-leads.js',
+  'admin-app.js',
+  'index-BbG3xNzY.js',
+]);
 
 // Serve static assets and pre-rendered HTML directories
 app.use(
@@ -83,7 +106,12 @@ app.use(
     index: 'index.html',
     extensions: ['html'],
     setHeaders: (res, filePath) => {
-      if (
+      const base = path.basename(filePath);
+      if (base === 'firebase-applet-config.json') {
+        res.setHeader('Cache-Control', 'no-store');
+      } else if (REVALIDATE_ASSETS.has(base)) {
+        res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      } else if (
         filePath.includes(`${path.sep}assets${path.sep}`) ||
         filePath.includes(`${path.sep}src${path.sep}assets${path.sep}`)
       ) {

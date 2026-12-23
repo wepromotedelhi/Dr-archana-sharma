@@ -1,0 +1,163 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default-deny everything unless explicitly matched below.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Shared Primitives ----------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedPrimaryAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'wepromote.in@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedPrimaryAdmin()
+        || (isSignedIn()
+          && request.auth.token.email_verified == true
+          && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isOptString(data, key, maxLen) {
+      return !(key in data)
+        || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidLeadFields(data) {
+      return data.type in ['contact', 'appointment', 'whatsapp_click', 'phone_click', 'manual']
+        && data.status in ['new', 'contacted', 'booked', 'closed']
+        && data.source is string && data.source.size() >= 1 && data.source.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && isOptString(data, 'name', 120)
+        && isOptString(data, 'phone', 30)
+        && isOptString(data, 'email', 160)
+        && isOptString(data, 'subject', 160)
+        && isOptString(data, 'branch', 160)
+        && isOptString(data, 'treatment', 160)
+        && isOptString(data, 'preferredDate', 40)
+        && isOptString(data, 'preferredTime', 80)
+        && isOptString(data, 'message', 2000)
+        && isOptString(data, 'pagePath', 240)
+        && isOptString(data, 'pageTitle', 200)
+        && isOptString(data, 'referrer', 400)
+        && isOptString(data, 'adminNotes', 2000)
+        && (!('updatedByUid' in data) || isValidId(data.updatedByUid));
+    }
+
+    function isValidLeadCreatePublic(data) {
+      return data.keys().hasAll(['type', 'status', 'source', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'type', 'status', 'source', 'createdAt', 'updatedAt',
+          'name', 'phone', 'email', 'subject', 'branch', 'treatment',
+          'preferredDate', 'preferredTime', 'message', 'pagePath', 'pageTitle', 'referrer'
+        ])
+        && isValidLeadFields(data)
+        && data.type in ['contact', 'appointment', 'whatsapp_click', 'phone_click']
+        && data.status == 'new'
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function isValidLeadCreateAdmin(data) {
+      return data.keys().hasAll(['type', 'status', 'source', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'type', 'status', 'source', 'createdAt', 'updatedAt',
+          'name', 'phone', 'email', 'subject', 'branch', 'treatment',
+          'preferredDate', 'preferredTime', 'message', 'pagePath', 'pageTitle', 'referrer',
+          'adminNotes', 'updatedByUid'
+        ])
+        && isValidLeadFields(data)
+        && data.createdAt == request.time
+        && data.updatedAt == request.time
+        && (!('updatedByUid' in data) || data.updatedByUid == request.auth.uid);
+    }
+
+    function isValidLeadUpdate(data) {
+      return data.keys().hasAll(['type', 'status', 'source', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'type', 'status', 'source', 'createdAt', 'updatedAt',
+          'name', 'phone', 'email', 'subject', 'branch', 'treatment',
+          'preferredDate', 'preferredTime', 'message', 'pagePath', 'pageTitle', 'referrer',
+          'adminNotes', 'updatedByUid'
+        ])
+        && isValidLeadFields(data);
+    }
+
+    function isValidAdminDoc(data) {
+      return data.keys().hasAll(['email', 'role', 'addedByUid', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'addedByUid', 'createdAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.role == 'admin'
+        && isValidId(data.addedByUid)
+        && data.addedByUid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // ---------- /leads/{leadId} ----------
+    match /leads/{leadId} {
+      // PII Protection: ONLY verified clinic admins may read or list leads.
+      allow get: if isSignedIn() && isValidId(leadId) && isAdmin();
+      allow list: if isSignedIn() && isAdmin();
+
+      // Public website visitors can ONLY create new leads (write-only intake) with strict schema & timestamp checks.
+      allow create: if isValidId(leadId) && (
+        isValidLeadCreatePublic(incoming())
+        || (isSignedIn() && isValidLeadCreateAdmin(incoming()) && isAdmin())
+      );
+
+      // Only verified clinic admins may update status, notes, or contact fields; createdAt, type & origin metadata are immutable.
+      allow update: if isSignedIn()
+        && isValidId(leadId)
+        && isValidLeadUpdate(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().type == existing().type
+        && incoming().updatedAt == request.time
+        && (!('updatedByUid' in incoming()) || incoming().updatedByUid == request.auth.uid)
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'adminNotes', 'name', 'phone', 'email',
+          'subject', 'branch', 'treatment', 'preferredDate', 'preferredTime',
+          'message', 'updatedAt', 'updatedByUid'
+        ])
+        && isAdmin();
+
+      allow delete: if isSignedIn() && isValidId(leadId) && isAdmin();
+    }
+
+    // ---------- /admins/{adminUid} ----------
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && (
+        (request.auth.uid == adminUid && request.auth.token.email_verified == true)
+        || isAdmin()
+      );
+      allow list: if isSignedIn() && isAdmin();
+      allow create: if isSignedIn() && isValidId(adminUid) && isValidAdminDoc(incoming()) && isVerifiedPrimaryAdmin();
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(adminUid) && isVerifiedPrimaryAdmin();
+    }
+  }
+}

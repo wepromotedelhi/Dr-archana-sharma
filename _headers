@@ -6,6 +6,29 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/assets/firebase-leads.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/admin-app.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/index-BbG3xNzY.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/firebase-applet-config.json
+  Cache-Control: no-store
+
+/admin
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
 /src/assets/*
   Cache-Control: public, max-age=31536000, immutable
 

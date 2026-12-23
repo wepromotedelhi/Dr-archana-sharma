@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "ClinicLead",
+      "description": "Patient enquiry or interaction lead captured from contact form, appointment form, WhatsApp click, phone click, or manual clinic entry.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["contact", "appointment", "whatsapp_click", "phone_click", "manual"],
+          "description": "Channel through which the lead was captured."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "booked", "closed"],
+          "description": "Current follow-up status managed by clinic admin."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Specific UI button or form source identifier."
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Patient name (when supplied in form or manual entry)."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Patient phone number."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Patient email address."
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Contact form subject."
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Preferred clinic branch (Naraina Vihar or WZ-435 A Naraina)."
+        },
+        "treatment": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Dental treatment category of interest."
+        },
+        "preferredDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Preferred appointment date."
+        },
+        "preferredTime": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Preferred session or time slot."
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Patient query text or pre-filled WhatsApp message."
+        },
+        "pagePath": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Site path where the lead originated."
+        },
+        "pageTitle": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Document title where the lead originated."
+        },
+        "referrer": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Referring URL or empty string."
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Internal clinic follow-up notes (admin only)."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of admin who last updated the lead."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when lead was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when lead was last updated."
+        }
+      },
+      "required": ["type", "status", "source", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized clinic admin granted access to view and manage patient leads.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Verified email address of authorized admin."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Role identifier."
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of admin who added this record."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "role", "addedByUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Public write-only creation for website leads (contact, appointment, WhatsApp clicks, phone clicks); strictly admin-only get, list, update, delete."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin allowlist controlling access to lead records; readable and writable only by verified admins."
+    }
+  }
+}
