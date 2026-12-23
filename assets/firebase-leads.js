@@ -21,12 +21,13 @@ function getPageContext() {
   };
 }
 
-async function postJson(url, payload) {
+async function postJson(url, payload, keepalive = false) {
   try {
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
+      keepalive,
     });
     const data = await response.json().catch(() => null);
     if (!response.ok || !data) return null;
@@ -106,7 +107,8 @@ export async function trackInteractionLead(eventType, details = {}) {
   const treatment = cleanStr(details?.treatment || '', 160);
   const message = cleanStr(details?.message || '', 2000);
   const branch = cleanStr(details?.branch || '', 160);
-  const dedupeKey = `${eventType}|${source}|${ctx.pagePath}|${treatment}|${message.slice(0, 80)}`;
+  // Dedupe by eventType + pagePath within 2s so React onClick + global delegated click never double-save
+  const dedupeKey = `${eventType}|${ctx.pagePath}`;
   const now = Date.now();
   if (now - (recentClicks.get(dedupeKey) || 0) < 2000) return false;
   recentClicks.set(dedupeKey, now);
@@ -122,19 +124,52 @@ export async function trackInteractionLead(eventType, details = {}) {
     referrer: ctx.referrer,
   };
 
-  try {
-    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
-      if (navigator.sendBeacon('/api/leads/interaction', blob)) {
-        return true;
-      }
-    }
-  } catch {
-    // Fall back to fetch below
-  }
-
-  const data = await postJson('/api/leads/interaction', payload);
+  const data = await postJson('/api/leads/interaction', payload, true);
   return Boolean(data?.ok);
+}
+
+function attachGlobalClickCapture() {
+  if (typeof document === 'undefined' || window.__ndcClickCaptureAttached) return;
+  window.__ndcClickCaptureAttached = true;
+
+  document.addEventListener(
+    'click',
+    (event) => {
+      try {
+        if (window.location.pathname.startsWith('/admin')) return;
+        const anchor = event.target?.closest?.('a[href]');
+        if (!anchor) return;
+        const href = anchor.getAttribute('href') || '';
+        const label = cleanStr(anchor.textContent || anchor.getAttribute('aria-label') || '', 80);
+
+        if (/^tel:/i.test(href)) {
+          const phone = href.replace(/^tel:/i, '').trim();
+          void trackInteractionLead('phone_click', {
+            source: label || 'phone_link',
+            message: phone ? `Clicked Call: ${phone}` : 'Clicked Call button',
+          });
+          return;
+        }
+
+        if (/wa\.me|api\.whatsapp\.com/i.test(href)) {
+          let waText = '';
+          try {
+            const parsed = new URL(href, window.location.origin);
+            waText = parsed.searchParams.get('text') || '';
+          } catch {
+            // ignore URL parse error
+          }
+          void trackInteractionLead('whatsapp_click', {
+            source: label || 'whatsapp_link',
+            message: cleanStr(waText, 2000) || 'Clicked WhatsApp button on website',
+          });
+        }
+      } catch {
+        // Never interrupt visitor navigation
+      }
+    },
+    true
+  );
 }
 
 if (typeof window !== 'undefined') {
@@ -143,4 +178,5 @@ if (typeof window !== 'undefined') {
     saveContactLead,
     trackInteractionLead,
   };
+  attachGlobalClickCapture();
 }
