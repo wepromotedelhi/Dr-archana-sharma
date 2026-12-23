@@ -7,5 +7,11 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "LEADS_KV",
+      "id": "c440c5ae896f4531be779d93926b8ad4"
+    }
+  ]
 }
