@@ -1,7 +1,12 @@
 node_modules/
 server.js
+worker.js
+.data/
+.env
+.env.example
 package.json
 package-lock.json
+bun.lock
 metadata.json
 wrangler.jsonc
 .assetsignore
@@ -9,8 +14,8 @@ wrangler.jsonc
 .git/
 .DS_Store
 firestore.rules
+firebase-applet-config.json
 firebase-blueprint.json
 security_spec.md
 firestore.rules.test.ts
 eslint.config.js
-bun.lock
